@@ -1,0 +1,76 @@
+PAPER 3 GATE RESULTS  loc_hard   test windows 1470 (662 faulty)
+detector: 329,890 params, 0.620 GFLOPs at 640 px
+full detector mAP@0.5 0.8771 +- 0.0025   mAP@0.5:0.95 0.7792 +- 0.0054
+
+GATE AUROC (test, mean +- sd over detector seeds x head seeds)
+  layer 14|gap           dim    32  params   2,177  val 0.8549  test 0.8576 +- 0.0164
+  layer 14|gmp           dim    32  params   2,177  val 0.9010  test 0.9020 +- 0.0066
+  layer 14|band_avg      dim   128  params   8,321  val 0.9586  test 0.9563 +- 0.0020
+  layer 14|band_max      dim   128  params   8,321  val 0.9642  test 0.9654 +- 0.0015
+  layer 14|band_avgmax   dim   256  params  16,513  val 0.9729  test 0.9710 +- 0.0015
+  layer 14|band_time     dim   512  params  32,897  val 0.9560  test 0.9525 +- 0.0016
+  layer 21|gap           dim    64  params   4,225  val 0.9467  test 0.9394 +- 0.0012
+  layer 21|gmp           dim    64  params   4,225  val 0.9505  test 0.9542 +- 0.0014
+  layer 21|band_avg      dim   256  params  16,513  val 0.9740  test 0.9715 +- 0.0010
+  layer 21|band_max      dim   256  params  16,513  val 0.9787  test 0.9764 +- 0.0009
+  layer 21|band_avgmax   dim   512  params  32,897  val 0.9798  test 0.9780 +- 0.0008
+  layer 21|band_time     dim  1024  params  65,665  val 0.9674  test 0.9669 +- 0.0015
+  layer 28|gap           dim   128  params   8,321  val 0.9664  test 0.9663 +- 0.0026
+  layer 28|gmp           dim   128  params   8,321  val 0.9711  test 0.9691 +- 0.0009
+  layer 28|band_avg      dim   512  params  32,897  val 0.9754  test 0.9762 +- 0.0014
+  layer 28|band_max      dim   512  params  32,897  val 0.9787  test 0.9760 +- 0.0027
+  layer 28|band_avgmax   dim  1024  params  65,665  val 0.9796  test 0.9768 +- 0.0026
+  layer 28|band_time     dim  2048  params 131,201  val 0.9715  test 0.9716 +- 0.0020
+  layer 37|gap           dim   128  params   8,321  val 0.9747  test 0.9770 +- 0.0014
+  layer 37|gmp           dim   128  params   8,321  val 0.9703  test 0.9714 +- 0.0031
+  layer 37|band_avg      dim   512  params  32,897  val 0.9780  test 0.9784 +- 0.0013
+  layer 37|band_max      dim   512  params  32,897  val 0.9771  test 0.9778 +- 0.0029
+  layer 37|band_avgmax   dim  1024  params  65,665  val 0.9789  test 0.9806 +- 0.0016
+  layer 37|band_time     dim  2048  params 131,201  val 0.9759  test 0.9758 +- 0.0026
+
+CHOSEN EXIT: layer 21, pooling band_avgmax, budget 0.01
+
+PER LAYER (best pooling) x BUDGET:  release clean | release faulty | mAP@0.5 | saving
+  L14  b=0.005  0.318 +- 0.059 | 0.0067 +- 0.0030 | 0.8769 +- 0.0022 | 0.138 +- 0.026
+  L14  b=0.01   0.413 +- 0.039 | 0.0111 +- 0.0035 | 0.8759 +- 0.0029 | 0.181 +- 0.017
+  L14  b=0.02   0.566 +- 0.035 | 0.0158 +- 0.0036 | 0.8756 +- 0.0028 | 0.248 +- 0.016
+  L14  b=0.05   0.849 +- 0.025 | 0.0500 +- 0.0059 | 0.8683 +- 0.0036 | 0.382 +- 0.012
+  L21  b=0.005  0.405 +- 0.056 | 0.0067 +- 0.0029 | 0.8773 +- 0.0026 | 0.163 +- 0.023
+  L21  b=0.01   0.493 +- 0.042 | 0.0092 +- 0.0024 | 0.8775 +- 0.0026 | 0.200 +- 0.017
+  L21  b=0.02   0.661 +- 0.037 | 0.0175 +- 0.0041 | 0.8767 +- 0.0021 | 0.270 +- 0.016
+  L21  b=0.05   0.898 +- 0.012 | 0.0551 +- 0.0062 | 0.8679 +- 0.0041 | 0.376 +- 0.007
+  L28  b=0.005  0.340 +- 0.045 | 0.0059 +- 0.0018 | 0.8774 +- 0.0023 | 0.127 +- 0.017
+  L28  b=0.01   0.512 +- 0.071 | 0.0126 +- 0.0049 | 0.8767 +- 0.0020 | 0.193 +- 0.027
+  L28  b=0.02   0.642 +- 0.043 | 0.0188 +- 0.0058 | 0.8764 +- 0.0018 | 0.243 +- 0.017
+  L28  b=0.05   0.888 +- 0.018 | 0.0569 +- 0.0119 | 0.8674 +- 0.0027 | 0.345 +- 0.009
+  L37  b=0.005  0.332 +- 0.083 | 0.0040 +- 0.0020 | 0.8776 +- 0.0022 | 0.092 +- 0.023
+  L37  b=0.01   0.448 +- 0.066 | 0.0065 +- 0.0030 | 0.8777 +- 0.0021 | 0.125 +- 0.018
+  L37  b=0.02   0.656 +- 0.037 | 0.0149 +- 0.0029 | 0.8771 +- 0.0030 | 0.184 +- 0.010
+  L37  b=0.05   0.915 +- 0.018 | 0.0592 +- 0.0071 | 0.8674 +- 0.0041 | 0.266 +- 0.006
+
+POLICIES (headline budget)
+  proposed_np_clean_only       release clean 0.493 +- 0.042  faulty 0.0092 +- 0.0024  mAP@0.5 0.8775 +- 0.0026  saving 0.200 +- 0.017
+  fixed_threshold_0.90         release clean 0.832 +- 0.020  faulty 0.0359 +- 0.0057  mAP@0.5 0.8738 +- 0.0036  saving 0.344 +- 0.010
+  symmetric_exit_0.90          release clean 0.832 +- 0.020  faulty 0.0359 +- 0.0057  mAP@0.5 0.0601 +- 0.0074  saving 0.618 +- 0.013
+  oracle_gate                  release clean 1.000 +- 0.000  faulty 0.0000 +- 0.0000  mAP@0.5 0.8959 +- 0.0020  saving 0.399 +- 0.000
+  two_exits_21->28             release clean 0.587 +- 0.050  faulty 0.0138 +- 0.0048  mAP@0.5 0.8770 +- 0.0021  saving 0.232 +- 0.018
+  cascade_mobilenetv3s         release clean 0.261 +- 0.022  faulty 0.0065 +- 0.0033  mAP@0.5 0.8764 +- 0.0026  saving -0.096 +- 0.010
+
+PREVALENCE (FLOP saving vs share of faulty windows)
+  proposed  0.45:0.200  0.3:0.252  0.2:0.288  0.1:0.323  0.05:0.340  0.01:0.354
+  oracle    0.45:0.399  0.3:0.508  0.2:0.581  0.1:0.654  0.05:0.690  0.01:0.719
+  layer_14  0.45:0.181  0.3:0.228  0.2:0.259  0.1:0.291  0.05:0.306  0.01:0.319
+  layer_21  0.45:0.200  0.3:0.252  0.2:0.288  0.1:0.323  0.05:0.340  0.01:0.354
+  layer_28  0.45:0.193  0.3:0.243  0.2:0.277  0.1:0.310  0.05:0.327  0.01:0.341
+  layer_37  0.45:0.125  0.3:0.159  0.2:0.181  0.1:0.203  0.05:0.214  0.01:0.223
+  cascade   0.45:-0.096  0.3:-0.058  0.2:-0.033  0.1:-0.007  0.05:0.005  0.01:0.016
+
+PER NODE: 55 nodes, 44 with >=10 clean test windows; clean release min 0.128, median 0.501, max 0.787; nodes with any released faulty window: 9
+
+CORRUPTIONS (gate and threshold from clean data)
+  drop10  full mAP@0.5 0.8574 +- 0.0053 | gated 0.8579 +- 0.0044 | release clean 0.430 +- 0.052 faulty 0.0096 +- 0.0030
+  drop20  full mAP@0.5 0.8108 +- 0.0034 | gated 0.8113 +- 0.0032 | release clean 0.354 +- 0.060 faulty 0.0139 +- 0.0038
+  miss0   full mAP@0.5 0.6303 +- 0.0026 | gated 0.6306 +- 0.0024 | release clean 0.285 +- 0.115 faulty 0.0341 +- 0.0172
+  miss1   full mAP@0.5 0.6704 +- 0.0022 | gated 0.6700 +- 0.0014 | release clean 0.548 +- 0.135 faulty 0.0549 +- 0.0172
+  miss2   full mAP@0.5 0.6666 +- 0.0026 | gated 0.6668 +- 0.0016 | release clean 0.581 +- 0.053 faulty 0.0740 +- 0.0065
+  miss3   full mAP@0.5 0.6684 +- 0.0036 | gated 0.6683 +- 0.0035 | release clean 0.663 +- 0.109 faulty 0.0596 +- 0.0103

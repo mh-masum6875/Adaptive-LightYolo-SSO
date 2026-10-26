@@ -1,0 +1,778 @@
+{
+ "stages_20261026_1153": {
+  "result": {
+   "full": {
+    "mean_ms": 70.1632950299836,
+    "med_ms": 69.95664350006336,
+    "p95_ms": 71.88409299960767,
+    "energy_mJ": null,
+    "idle_W": null,
+    "active_W": null
+   },
+   "reference_ssowinner.onnx": {
+    "mean_ms": 66.75122167000154,
+    "med_ms": 66.67814299999009,
+    "p95_ms": 67.2497768500989,
+    "energy_mJ": null,
+    "idle_W": null,
+    "active_W": null
+   },
+   "full_default_spinning": {
+    "mean_ms": 70.30924262001008,
+    "med_ms": 70.29916800001956,
+    "p95_ms": 70.5487355999594,
+    "energy_mJ": null,
+    "idle_W": null,
+    "active_W": null
+   },
+   "stageA_gate": {
+    "mean_ms": 30.07243439999911,
+    "med_ms": 30.07126900001822,
+    "p95_ms": 30.215658649945,
+    "energy_mJ": null,
+    "idle_W": null,
+    "active_W": null
+   },
+   "stageB": {
+    "mean_ms": 40.82667463000689,
+    "med_ms": 40.79220649987292,
+    "p95_ms": 41.090421100011554,
+    "energy_mJ": null,
+    "idle_W": null,
+    "active_W": null
+   },
+   "mobilenetv3s_gate": {
+    "mean_ms": 22.399965409958895,
+    "med_ms": 22.376308499815423,
+    "p95_ms": 22.56626999958371,
+    "energy_mJ": null,
+    "idle_W": null,
+    "active_W": null
+   },
+   "size_MB": {
+    "full.onnx": 1.409606,
+    "stageA_gate.onnx": 0.211708,
+    "stageB.onnx": 1.34241
+   },
+   "ram_MB_process": 186.43359375
+  },
+  "pi": {
+   "temp": "temp=48.7'C",
+   "throttled": "throttled=0x0"
+  },
+  "idle_W": null
+ },
+ "stream_20261026_1158": {
+  "result": {
+   "0.45": {
+    "full": {
+     "mean_ms": 76.90349739001249,
+     "p95_ms": 77.21609874990918,
+     "energy_mJ_per_window": null,
+     "mean_ms_clean": 76.92170540001577,
+     "mean_ms_faulty": 76.88124315556404,
+     "idle_W": null,
+     "released_share": 0.0,
+     "windows_per_s": 11.02880354757888
+    },
+    "gated": {
+     "mean_ms": 56.32253482749661,
+     "p95_ms": 70.55680654966636,
+     "energy_mJ_per_window": null,
+     "mean_ms_clean": 45.46037197725871,
+     "mean_ms_faulty": 69.59851164445405,
+     "idle_W": null,
+     "released_share": 0.34,
+     "windows_per_s": 14.258447334406322
+    },
+    "latency_saving": 0.2676206318438352
+   },
+   "0.1": {
+    "full": {
+     "mean_ms": 76.62989566249507,
+     "p95_ms": 76.88876825013722,
+     "energy_mJ_per_window": null,
+     "mean_ms_clean": 76.63813823887975,
+     "mean_ms_faulty": 76.55571247503303,
+     "idle_W": null,
+     "released_share": 0.0,
+     "windows_per_s": 11.547985039692803
+    },
+    "gated": {
+     "mean_ms": 50.828811792488295,
+     "p95_ms": 70.35710745001325,
+     "energy_mJ_per_window": null,
+     "mean_ms_clean": 48.79718874721246,
+     "mean_ms_faulty": 69.11341919997085,
+     "idle_W": null,
+     "released_share": 0.47,
+     "windows_per_s": 16.43666223011904
+    },
+    "latency_saving": 0.33669736395888883
+   },
+   "0.01": {
+    "full": {
+     "mean_ms": 76.68355343501389,
+     "p95_ms": 76.92099834978308,
+     "energy_mJ_per_window": null,
+     "mean_ms_clean": 76.68343977779197,
+     "mean_ms_faulty": 76.69480549998298,
+     "idle_W": null,
+     "released_share": 0.0,
+     "windows_per_s": 11.617608278721793
+    },
+    "gated": {
+     "mean_ms": 48.25486508750828,
+     "p95_ms": 70.32291785042162,
+     "energy_mJ_per_window": null,
+     "mean_ms_clean": 48.032901303037136,
+     "mean_ms_faulty": 70.22927975015136,
+     "idle_W": null,
+     "released_share": 0.5325,
+     "windows_per_s": 17.336840834206278
+    },
+    "latency_saving": 0.37072732123189545
+   }
+  },
+  "pi": {
+   "temp": "temp=50.1'C",
+   "throttled": "throttled=0x0"
+  },
+  "idle_W": null
+ },
+ "stages_energy_20261026_1202": {
+  "result": {
+   "full": {
+    "mean_ms": 76.07429906999187,
+    "med_ms": 75.94651299996258,
+    "p95_ms": 77.2150708000936,
+    "energy_mJ": 191.1877018578527,
+    "idle_W": 1.988292682926829,
+    "active_W": 4.501463414634146
+   },
+   "reference_ssowinner.onnx": {
+    "mean_ms": 73.93948744001136,
+    "med_ms": 73.88955350006654,
+    "p95_ms": 74.77905200007626,
+    "energy_mJ": 261.4211731537572,
+    "idle_W": 1.5414634146341462,
+    "active_W": 5.0770731707317065
+   },
+   "full_default_spinning": {
+    "mean_ms": 74.36309697998695,
+    "med_ms": 74.27405950011234,
+    "p95_ms": 75.22632135007825,
+    "energy_mJ": 267.4169516763238,
+    "idle_W": 1.537560975609756,
+    "active_W": 5.133658536585365
+   },
+   "stageA_gate": {
+    "mean_ms": 31.014119929977824,
+    "med_ms": 30.980750500020804,
+    "p95_ms": 31.535848850057846,
+    "energy_mJ": 86.6579897360551,
+    "idle_W": 1.6117073170731706,
+    "active_W": 4.405853658536585
+   },
+   "stageB": {
+    "mean_ms": 43.41628134997791,
+    "med_ms": 43.47577049998108,
+    "p95_ms": 44.025285299949246,
+    "energy_mJ": 112.07754190443076,
+    "idle_W": 1.6585365853658536,
+    "active_W": 4.239999999999999
+   },
+   "mobilenetv3s_gate": {
+    "mean_ms": 23.41014379002445,
+    "med_ms": 23.402732000022297,
+    "p95_ms": 23.766660899877934,
+    "energy_mJ": 65.04594098925817,
+    "idle_W": 1.6234146341463414,
+    "active_W": 4.401951219512195
+   },
+   "size_MB": {
+    "full.onnx": 1.409606,
+    "stageA_gate.onnx": 0.211708,
+    "stageB.onnx": 1.34241
+   },
+   "ram_MB_process": 187.30078125
+  },
+  "pi": {
+   "temp": "temp=53.5'C",
+   "throttled": "throttled=0x0"
+  },
+  "idle_W": [
+   1.988292682926829,
+   1.5414634146341462,
+   1.537560975609756,
+   1.6117073170731706,
+   1.6585365853658536,
+   1.6234146341463414
+  ]
+ },
+ "stream_energy_20261026_1209": {
+  "result": {
+   "0.45": {
+    "full": {
+     "mean_ms": 75.79403434750816,
+     "p95_ms": 77.11403399994197,
+     "energy_mJ_per_window": 149.961269909021,
+     "mean_ms_clean": 75.83442438181837,
+     "mean_ms_faulty": 75.74466875001791,
+     "idle_W": 1.988292682926829,
+     "released_share": 0.0,
+     "windows_per_s": 11.065314463112452
+    },
+    "gated": {
+     "mean_ms": 59.47942121001802,
+     "p95_ms": 74.77340015020673,
+     "energy_mJ_per_window": 118.26249797660167,
+     "mean_ms_clean": 48.04208815912716,
+     "mean_ms_faulty": 73.4583838277735,
+     "idle_W": 1.9941463414634144,
+     "released_share": 0.34,
+     "windows_per_s": 13.495587434603733
+    },
+    "latency_saving": 0.21524930395826736,
+    "energy_saving": 0.21137972458922538
+   },
+   "0.1": {
+    "full": {
+     "mean_ms": 75.79492013002891,
+     "p95_ms": 76.99896119956975,
+     "energy_mJ_per_window": 149.963022462145,
+     "mean_ms_clean": 75.77718130835112,
+     "mean_ms_faulty": 75.95456952512905,
+     "idle_W": 2.00390243902439,
+     "released_share": 0.0,
+     "windows_per_s": 11.633149179810939
+    },
+    "gated": {
+     "mean_ms": 53.77299421498947,
+     "p95_ms": 74.62812295052572,
+     "energy_mJ_per_window": 106.60168219010595,
+     "mean_ms_clean": 51.67348119444139,
+     "mean_ms_faulty": 72.66861139992216,
+     "idle_W": 2.00390243902439,
+     "released_share": 0.47,
+     "windows_per_s": 15.639427202982317
+    },
+    "latency_saving": 0.29054619857452246,
+    "energy_saving": 0.28914688141194744
+   },
+   "0.01": {
+    "full": {
+     "mean_ms": 75.96239280246436,
+     "p95_ms": 77.18208914971001,
+     "energy_mJ_per_window": 151.7765663018995,
+     "mean_ms_clean": 75.96943173481316,
+     "mean_ms_faulty": 75.26553849993434,
+     "idle_W": 2.0117073170731703,
+     "released_share": 0.0,
+     "windows_per_s": 11.698301488266386
+    },
+    "gated": {
+     "mean_ms": 51.45822672248869,
+     "p95_ms": 75.06695759943796,
+     "energy_mJ_per_window": 101.00873382014365,
+     "mean_ms_clean": 51.229293401506354,
+     "mean_ms_faulty": 74.12262549974002,
+     "idle_W": 2.00780487804878,
+     "released_share": 0.5325,
+     "windows_per_s": 16.400408552644382
+    },
+    "latency_saving": 0.32258286207093667,
+    "energy_saving": 0.33449058519859587
+   }
+  },
+  "pi": {
+   "temp": "temp=52.5'C",
+   "throttled": "throttled=0x0"
+  },
+  "idle_W": [
+   1.988292682926829,
+   1.9941463414634144,
+   2.00390243902439,
+   2.00390243902439,
+   2.0117073170731703,
+   2.00780487804878
+  ]
+ },
+ "stages_energy_only_full_20261026_122645": {
+  "result": {
+   "full": {
+    "mean_ms": 76.0078451499794,
+    "med_ms": 75.9024940002746,
+    "p95_ms": 77.31632359946161,
+    "energy_mJ": 160.0243217889322,
+    "idle_W": 2.337560975609756,
+    "active_W": 4.442926829268292
+   },
+   "full_default_spinning": {
+    "mean_ms": 73.87551679000353,
+    "med_ms": 73.81578650029041,
+    "p95_ms": 74.83935944947007,
+    "energy_mJ": 177.87782969534507,
+    "idle_W": 2.353170731707317,
+    "active_W": 4.760975609756097
+   },
+   "size_MB": {
+    "full.onnx": 1.409606,
+    "stageA_gate.onnx": 0.211708,
+    "stageB.onnx": 1.34241
+   },
+   "ram_MB_process": 147.8671875
+  },
+  "pi": {
+   "temp": "temp=47.2'C",
+   "throttled": "throttled=0x0"
+  },
+  "idle_W": [
+   2.337560975609756,
+   2.353170731707317
+  ]
+ },
+ "stages_energy_only_reference_ssowinner_20261026_122728": {
+  "result": {
+   "reference_ssowinner.onnx": {
+    "mean_ms": 74.65671644993563,
+    "med_ms": 74.31556800020189,
+    "p95_ms": 76.63992239954496,
+    "energy_mJ": 232.63761204009205,
+    "idle_W": 1.9668292682926827,
+    "active_W": 5.082926829268292
+   },
+   "size_MB": {
+    "full.onnx": 1.409606,
+    "stageA_gate.onnx": 0.211708,
+    "stageB.onnx": 1.34241
+   },
+   "ram_MB_process": 138.32421875
+  },
+  "pi": {
+   "temp": "temp=50.1'C",
+   "throttled": "throttled=0x0"
+  },
+  "idle_W": [
+   1.9668292682926827
+  ]
+ },
+ "stages_energy_only_full_default_spinning_20261026_122812": {
+  "result": {
+   "full_default_spinning": {
+    "mean_ms": 75.40570609999122,
+    "med_ms": 74.7913680002057,
+    "p95_ms": 77.15914429973054,
+    "energy_mJ": 207.899049208366,
+    "idle_W": 2.357073170731707,
+    "active_W": 5.114146341463414
+   },
+   "size_MB": {
+    "full.onnx": 1.409606,
+    "stageA_gate.onnx": 0.211708,
+    "stageB.onnx": 1.34241
+   },
+   "ram_MB_process": 138.125
+  },
+  "pi": {
+   "temp": "temp=50.6'C",
+   "throttled": "throttled=0x0"
+  },
+  "idle_W": [
+   2.357073170731707
+  ]
+ },
+ "stages_energy_only_stageA_gate_20261026_122850": {
+  "result": {
+   "stageA_gate": {
+    "mean_ms": 31.67348540997409,
+    "med_ms": 31.553400999655423,
+    "p95_ms": 32.041538100247635,
+    "energy_mJ": 76.13996882944014,
+    "idle_W": 1.9785365853658534,
+    "active_W": 4.382439024390243
+   },
+   "size_MB": {
+    "full.onnx": 1.409606,
+    "stageA_gate.onnx": 0.211708,
+    "stageB.onnx": 1.34241
+   },
+   "ram_MB_process": 124.76171875
+  },
+  "pi": {
+   "temp": "temp=51.1'C",
+   "throttled": "throttled=0x0"
+  },
+  "idle_W": [
+   1.9785365853658534
+  ]
+ },
+ "stages_energy_only_stageB_20261026_122930": {
+  "result": {
+   "stageB": {
+    "mean_ms": 43.47358851003264,
+    "med_ms": 43.41408500022226,
+    "p95_ms": 44.14242749930963,
+    "energy_mJ": 97.29601174830717,
+    "idle_W": 1.972682926829268,
+    "active_W": 4.2107317073170725
+   },
+   "size_MB": {
+    "full.onnx": 1.409606,
+    "stageA_gate.onnx": 0.211708,
+    "stageB.onnx": 1.34241
+   },
+   "ram_MB_process": 124.2578125
+  },
+  "pi": {
+   "temp": "temp=50.1'C",
+   "throttled": "throttled=0x0"
+  },
+  "idle_W": [
+   1.972682926829268
+  ]
+ },
+ "stages_energy_only_mobilenetv3s_gate_20261026_123008": {
+  "result": {
+   "mobilenetv3s_gate": {
+    "mean_ms": 23.782969630028674,
+    "med_ms": 23.377102500035107,
+    "p95_ms": 23.90324375005548,
+    "energy_mJ": 57.77521402806965,
+    "idle_W": 1.972682926829268,
+    "active_W": 4.401951219512195
+   },
+   "size_MB": {
+    "full.onnx": 1.409606,
+    "stageA_gate.onnx": 0.211708,
+    "stageB.onnx": 1.34241
+   },
+   "ram_MB_process": 120.0625
+  },
+  "pi": {
+   "temp": "temp=50.6'C",
+   "throttled": "throttled=0x0"
+  },
+  "idle_W": [
+   1.972682926829268
+  ]
+ },
+ "stages_energy_only_full_20261026_123103": {
+  "result": {
+   "full": {
+    "mean_ms": 74.46327259994177,
+    "med_ms": 74.27369749984791,
+    "p95_ms": 76.44812920043478,
+    "energy_mJ": 187.57479985663377,
+    "idle_W": 1.9687804878048778,
+    "active_W": 4.48780487804878
+   },
+   "full_default_spinning": {
+    "mean_ms": 75.11436863004747,
+    "med_ms": 75.02684700011741,
+    "p95_ms": 75.93522639949697,
+    "energy_mJ": 180.56761395554824,
+    "idle_W": 2.3629268292682926,
+    "active_W": 4.766829268292683
+   },
+   "size_MB": {
+    "full.onnx": 1.409606,
+    "stageA_gate.onnx": 0.211708,
+    "stageB.onnx": 1.34241
+   },
+   "ram_MB_process": 148.57421875
+  },
+  "pi": {
+   "temp": "temp=50.6'C",
+   "throttled": "throttled=0x0"
+  },
+  "idle_W": [
+   1.9687804878048778,
+   2.3629268292682926
+  ]
+ },
+ "stages_energy_only_reference_ssowinner_20261026_123146": {
+  "result": {
+   "reference_ssowinner.onnx": {
+    "mean_ms": 72.93403382996075,
+    "med_ms": 72.50455999974292,
+    "p95_ms": 74.18815684973197,
+    "energy_mJ": 229.8311505080714,
+    "idle_W": 1.9765853658536583,
+    "active_W": 5.12780487804878
+   },
+   "size_MB": {
+    "full.onnx": 1.409606,
+    "stageA_gate.onnx": 0.211708,
+    "stageB.onnx": 1.34241
+   },
+   "ram_MB_process": 138.125
+  },
+  "pi": {
+   "temp": "temp=51.1'C",
+   "throttled": "throttled=0x0"
+  },
+  "idle_W": [
+   1.9765853658536583
+  ]
+ },
+ "stages_energy_only_full_default_spinning_20261026_123229": {
+  "result": {
+   "full_default_spinning": {
+    "mean_ms": 73.56872466000823,
+    "med_ms": 73.14571000006254,
+    "p95_ms": 75.47054004976417,
+    "energy_mJ": 231.97474936697225,
+    "idle_W": 1.9785365853658534,
+    "active_W": 5.13170731707317
+   },
+   "size_MB": {
+    "full.onnx": 1.409606,
+    "stageA_gate.onnx": 0.211708,
+    "stageB.onnx": 1.34241
+   },
+   "ram_MB_process": 137.8828125
+  },
+  "pi": {
+   "temp": "temp=51.6'C",
+   "throttled": "throttled=0x0"
+  },
+  "idle_W": [
+   1.9785365853658534
+  ]
+ },
+ "stages_energy_only_stageA_gate_20261026_123307": {
+  "result": {
+   "stageA_gate": {
+    "mean_ms": 31.407342430002245,
+    "med_ms": 31.25088600017989,
+    "p95_ms": 31.882433200007654,
+    "energy_mJ": 75.74531754825905,
+    "idle_W": 1.9785365853658534,
+    "active_W": 4.390243902439024
+   },
+   "size_MB": {
+    "full.onnx": 1.409606,
+    "stageA_gate.onnx": 0.211708,
+    "stageB.onnx": 1.34241
+   },
+   "ram_MB_process": 124.734375
+  },
+  "pi": {
+   "temp": "temp=51.6'C",
+   "throttled": "throttled=0x0"
+  },
+  "idle_W": [
+   1.9785365853658534
+  ]
+ },
+ "stages_energy_only_stageB_20261026_123347": {
+  "result": {
+   "stageB": {
+    "mean_ms": 43.481688819992996,
+    "med_ms": 43.50473199974658,
+    "p95_ms": 44.06836335006119,
+    "energy_mJ": 97.56866759608181,
+    "idle_W": 1.9785365853658534,
+    "active_W": 4.222439024390243
+   },
+   "size_MB": {
+    "full.onnx": 1.409606,
+    "stageA_gate.onnx": 0.211708,
+    "stageB.onnx": 1.34241
+   },
+   "ram_MB_process": 124.328125
+  },
+  "pi": {
+   "temp": "temp=51.1'C",
+   "throttled": "throttled=0x0"
+  },
+  "idle_W": [
+   1.9785365853658534
+  ]
+ },
+ "stages_energy_only_mobilenetv3s_gate_20261026_123425": {
+  "result": {
+   "mobilenetv3s_gate": {
+    "mean_ms": 23.67720506002115,
+    "med_ms": 23.350093500084768,
+    "p95_ms": 23.817326899734326,
+    "energy_mJ": 48.18599976117474,
+    "idle_W": 2.357073170731707,
+    "active_W": 4.392195121951219
+   },
+   "size_MB": {
+    "full.onnx": 1.409606,
+    "stageA_gate.onnx": 0.211708,
+    "stageB.onnx": 1.34241
+   },
+   "ram_MB_process": 120.19140625
+  },
+  "pi": {
+   "temp": "temp=50.6'C",
+   "throttled": "throttled=0x0"
+  },
+  "idle_W": [
+   2.357073170731707
+  ]
+ },
+ "stages_energy_only_full_20261026_123520": {
+  "result": {
+   "full": {
+    "mean_ms": 77.2252985799878,
+    "med_ms": 77.14137899984053,
+    "p95_ms": 78.5718824500691,
+    "energy_mJ": 192.27215802549154,
+    "idle_W": 1.972682926829268,
+    "active_W": 4.462439024390243
+   },
+   "full_default_spinning": {
+    "mean_ms": 75.54290378002406,
+    "med_ms": 75.4732215000331,
+    "p95_ms": 76.41943355074545,
+    "energy_mJ": 182.03997301137505,
+    "idle_W": 2.368780487804878,
+    "active_W": 4.7785365853658535
+   },
+   "size_MB": {
+    "full.onnx": 1.409606,
+    "stageA_gate.onnx": 0.211708,
+    "stageB.onnx": 1.34241
+   },
+   "ram_MB_process": 148.1171875
+  },
+  "pi": {
+   "temp": "temp=50.1'C",
+   "throttled": "throttled=0x0"
+  },
+  "idle_W": [
+   1.972682926829268,
+   2.368780487804878
+  ]
+ },
+ "stages_energy_only_reference_ssowinner_20261026_123604": {
+  "result": {
+   "reference_ssowinner.onnx": {
+    "mean_ms": 79.98088634004489,
+    "med_ms": 79.78267399994365,
+    "p95_ms": 81.27270250020047,
+    "energy_mJ": 241.89341234550156,
+    "idle_W": 1.9824390243902437,
+    "active_W": 5.006829268292682
+   },
+   "size_MB": {
+    "full.onnx": 1.409606,
+    "stageA_gate.onnx": 0.211708,
+    "stageB.onnx": 1.34241
+   },
+   "ram_MB_process": 138.06640625
+  },
+  "pi": {
+   "temp": "temp=52.1'C",
+   "throttled": "throttled=0x0"
+  },
+  "idle_W": [
+   1.9824390243902437
+  ]
+ },
+ "stages_energy_only_full_default_spinning_20261026_123647": {
+  "result": {
+   "full_default_spinning": {
+    "mean_ms": 73.34069428997282,
+    "med_ms": 73.06728500043391,
+    "p95_ms": 75.37845274996471,
+    "energy_mJ": 231.97124964691884,
+    "idle_W": 1.9843902439024388,
+    "active_W": 5.147317073170731
+   },
+   "size_MB": {
+    "full.onnx": 1.409606,
+    "stageA_gate.onnx": 0.211708,
+    "stageB.onnx": 1.34241
+   },
+   "ram_MB_process": 138.25
+  },
+  "pi": {
+   "temp": "temp=53.0'C",
+   "throttled": "throttled=0x0"
+  },
+  "idle_W": [
+   1.9843902439024388
+  ]
+ },
+ "stages_energy_only_stageA_gate_20261026_123725": {
+  "result": {
+   "stageA_gate": {
+    "mean_ms": 30.984216529977857,
+    "med_ms": 30.903529000170238,
+    "p95_ms": 31.44304544971419,
+    "energy_mJ": 74.78531872699044,
+    "idle_W": 1.9843902439024388,
+    "active_W": 4.398048780487804
+   },
+   "size_MB": {
+    "full.onnx": 1.409606,
+    "stageA_gate.onnx": 0.211708,
+    "stageB.onnx": 1.34241
+   },
+   "ram_MB_process": 124.87109375
+  },
+  "pi": {
+   "temp": "temp=52.1'C",
+   "throttled": "throttled=0x0"
+  },
+  "idle_W": [
+   1.9843902439024388
+  ]
+ },
+ "stages_energy_only_stageB_20261026_123805": {
+  "result": {
+   "stageB": {
+    "mean_ms": 43.601548049991834,
+    "med_ms": 43.62514749982438,
+    "p95_ms": 44.17688144944805,
+    "energy_mJ": 96.98685810144522,
+    "idle_W": 1.9824390243902437,
+    "active_W": 4.206829268292682
+   },
+   "size_MB": {
+    "full.onnx": 1.409606,
+    "stageA_gate.onnx": 0.211708,
+    "stageB.onnx": 1.34241
+   },
+   "ram_MB_process": 124.51171875
+  },
+  "pi": {
+   "temp": "temp=51.6'C",
+   "throttled": "throttled=0x0"
+  },
+  "idle_W": [
+   1.9824390243902437
+  ]
+ },
+ "stages_energy_only_mobilenetv3s_gate_20261026_123843": {
+  "result": {
+   "mobilenetv3s_gate": {
+    "mean_ms": 23.772742689952793,
+    "med_ms": 23.378455000511167,
+    "p95_ms": 23.92057445026694,
+    "energy_mJ": 57.33289749225687,
+    "idle_W": 1.9785365853658534,
+    "active_W": 4.390243902439024
+   },
+   "size_MB": {
+    "full.onnx": 1.409606,
+    "stageA_gate.onnx": 0.211708,
+    "stageB.onnx": 1.34241
+   },
+   "ram_MB_process": 120.046875
+  },
+  "pi": {
+   "temp": "temp=51.1'C",
+   "throttled": "throttled=0x0"
+  },
+  "idle_W": [
+   1.9785365853658534
+  ]
+ }
+}

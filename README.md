@@ -1,194 +1,83 @@
-# Adaptive LightYolo-SSO: Energy-Efficient Anomaly Detection in Wireless Sensor Networks via Dynamic Early Exit Inference
+# Adaptive LightYolo-SSO: Gated WSN-YOLO for Energy-Efficient Fault Localisation in Wireless Sensor Networks
 
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-1.11-ee4c2c.svg)](https://pytorch.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-An adaptive inference framework that extends the SSO-optimized [LightYolo-SSO](https://github.com/mh-masum6875/LightYolo-SSO) with dynamic early exit capability for energy-efficient anomaly detection in resource-constrained Wireless Sensor Networks. Based on [YOLOv7](https://github.com/WongKinYiu/yolov7).
+Code, trained gates, exported graphs, and result files for the paper
 
-The model is a single trained network that runs in two modes. With early exit enabled it terminates inference early for confident samples; with early exit disabled it runs the full network as a baseline reference. Both modes share the same weights.
+> M. H. Masum and B. Raj, "Gating Fault-Free Windows: Band-Pooled Early Exit for Energy-Efficient Fault Localisation in Wireless Sensor Networks," submitted to *IEEE Sensors Journal*, 2026.
 
-## Overview
+This repository extends **[LightYolo-SSO](https://github.com/mh-masum6875/LightYolo-SSO)**, the code of the companion study that built the WSN-FaultBench benchmark and the WSN-YOLO detector (0.33 M parameters, selected by an Enhanced Sperm Swarm Optimisation architecture search). The detector is used here unchanged and frozen.
 
-The network has early-exit branches after its first stages. A confident, easy sample leaves at the first exit and skips the rest of the network. Only uncertain samples continue to deeper exits or the full network. The exit branches add very few parameters, and compute savings are measured in operations. Results are being updated as the work continues, so detailed figures are not listed here.
+![The gated detector](paper3/figures/fig_method.png)
 
-## Architecture
+## Idea
 
-```
-Input Heatmap (256×256)
-        │
-        ▼
-┌──────────────────────────────┐
-│  Stage 1 (Layers 0-14)       │──► Exit 1 (θ₁ = 0.90) ──► most easy samples
-│  64-channel feature, 32×32   │    small exit branch
-│                              │    cost grows with depth
-└──────────────────────────────┘
-        │
-        ▼
-┌──────────────────────────────┐
-│  Stage 2 (Layers 15-21)      │──► Exit 2 (θ₂ = 0.85) ──► harder samples
-│  120-channel feature, 16×16  │    small exit branch
-│                              │    cost grows with depth
-└──────────────────────────────┘
-        │
-        ▼
-┌──────────────────────────────┐
-│  Stage 3 (Layers 22-end)     │──► Final Classifier ──► harder samples
-│  232-channel feature         │    classifier head
-│                              │    cost grows with depth
-└──────────────────────────────┘
-```
+A fault detector for sensor networks runs its whole network on every measurement window, although most windows contain no fault. WSN-YOLO localises spike, stuck-at, drift, and noise faults in time and sensing modality. Here a small gate reads WSN-YOLO's backbone features at one exit layer, pooled separately over each sensor band of the window image, and estimates the probability that the window contains a fault.
 
-The backbone is the LightYolo-SSO width-0.6 model. Exit branches use global average pooling, a fully connected layer with ReLU and dropout, and a final linear layer producing the two class logits.
+* If the probability is below a threshold, the window is reported **fault-free** and the remaining layers are skipped.
+* Every other window runs the **unchanged detector** and keeps exactly its fault boxes.
+* The threshold is set on validation data in Neyman-Pearson form, so that a chosen share b of the faulty validation windows (1% in the main results) falls below it.
 
-## Project Structure
+A fault decision cannot stop the detector early, because the boxes are still needed; only a confident fault-free decision does.
+
+## Main results (WSN-FaultBench loc_hard, test split, mean of 3 detector seeds x 3 gate seeds)
+
+| | Value |
+|---|---|
+| Exit and pooling (chosen on validation) | layer 21 (27.3% of FLOPs), band average and max |
+| Gate | 32,897 parameters, 0.04% of the detector's FLOPs, test AUROC 0.978 |
+| Released windows at b = 1% | 49.3% of fault-free, 0.92% of faulty |
+| mAP@0.5 / mAP@0.5:0.95 | 0.878 / 0.779 gated against 0.877 / 0.779 full |
+| Compute saved | 20.0% at 45% faulty windows, 32.3% at 10%, 35.4% at 1% |
+| Raspberry Pi 4 (ONNX Runtime, CPU) | about 15% lower latency and net energy per window at 45% faulty windows, about 25% at 10% |
+| Baselines | fixed 0.90 confidence releases 3.6% of faulty windows; best raw-signal statistic releases only 12.3% of fault-free windows; an external MobileNetV3-Small cascade costs 9.6% more compute than the detector alone |
+
+The full set of results, with every policy, bound, corruption, and the second sensor source (LWSNDR), is in `paper3/results/`.
+
+## Repository layout
 
 ```
-Adaptive-LightYolo-SSO/
-├── cfg/                                # Model configurations
-│   └── training/
-│       └── yolo_wsn_sso_optimized.yaml        # LightYolo-SSO backbone (width 0.6)
-├── data/                               # Dataset configs
-│   └── wsn_dataset.yaml
-├── models/                             # Model implementations
-│   ├── common.py
-│   ├── yolo.py                         # EarlyExitModel class
-│   └── early_exit.py                   # Early exit components
-├── utils/                              # Utility functions
-├── SSO/                                # SSO optimization code
-├── runs/                               # Training outputs
-│   └── EarlyExit_PaperB_23rdMay2026/
-│       └── early_exit_20260523_190210/ # best.pt, history.json
-├── scripts/                            # Additional scripts
-├── tools/                              # Analysis tools
-├── train_early_exit.py                 # Training script
-├── test_early_exit.py                  # Evaluation script
-├── detect_early_exit.py                # Inference script
-├── requirements.txt
-└── README.md
+paper3/
+  code/        p3_extract.py   one frozen pass per detector: pooled features at layers 14/21/28/37 + detections
+               p3_gate.py      gate training, release rule, policies, cost model, corruptions, per-node analysis
+               p3_cascade.py   external MobileNetV3-Small cascade baseline
+               p3_export_onnx.py  splits WSN-YOLO into two ONNX graphs (layers 0..L + gate, layers L+1..end)
+               p3_common.py    shared loaders, mAP and AUROC, Neyman-Pearson threshold
+  slurm/       SLURM jobs used on the DICC cluster (main analysis, 320/256 px training, low-resolution gate)
+  pi/          Raspberry Pi 4 latency and energy measurement (p3_pi_measure.py, run scripts, PI_STEPS.md)
+  analysis/    p3_supplement.py: raw-signal baselines, exported-gate check, flat-band statistics
+  results/     JSON result files from which every number in the paper is computed
+  gates/       trained gates (loc_hard, loc_lwsndr) with their thresholds
+  onnx/        exported graphs used on the Raspberry Pi and gate_config.json
+  figures/     figures of the paper; fig_method.drawio opens in draw.io / diagrams.net
+  RUN_DICC.md  how the jobs were run, step by step
+legacy/        the first early-exit prototype (binary classifier on a width-0.6 backbone); not used in the paper
 ```
 
-## Installation
+The YOLOv7 code at the top level (`models/`, `utils/`, `train.py`, `test.py`, ...) is the base on which LightYolo-SSO is built.
 
-```bash
-git clone https://github.com/mh-masum6875/Adaptive-LightYolo-SSO.git
-cd Adaptive-LightYolo-SSO
-pip install -r requirements.txt
-```
+## Reproducing
 
-## Dataset
+1. Clone LightYolo-SSO and generate WSN-FaultBench (`loc_hard`, `loc_lwsndr`) with its benchmark generator; train or download the three WSN-YOLO seeds.
+2. Put `paper3/code` next to it and set `PYTHONPATH` to include the LightYolo-SSO code.
+3. Run the jobs in `paper3/slurm` (or the commands inside them) as described in `paper3/RUN_DICC.md`:
+   `p3_main` (gate analysis, a few GPU hours, no detector training), `p3_res` (WSN-YOLO at 320 and 256 px), `p3_lowres`.
+4. Export the two graphs with `p3_export_onnx.py` and measure them on the Pi with `paper3/pi/` (`PI_STEPS.md`).
 
-IBRL (Intel Berkeley Research Laboratory) dataset:
-
-| Characteristic | Value |
-|----------------|-------|
-| Total Images | 31,067 (256×256 grayscale) |
-| Classes | 2 (Normal, Anomaly) |
-| Training Set | 24,853 (80%) |
-| Validation Set | 3,105 (10%) |
-| Test Set | 3,109 (10%) |
-| Class distribution | 33.6% Normal, 66.4% Anomaly |
-
-### Dataset Structure
-
-```
-Dataset/
-├── train/
-│   └── images/
-│       ├── normal_0001.png
-│       ├── anomaly_0001.png
-│       └── ...
-├── valid/
-│   └── images/
-└── test/
-    └── images/
-```
-
-## Training
-
-The backbone is initialized from the trained LightYolo-SSO weights, then the exit branches are attached and the whole model is trained end to end.
-
-```bash
-python train_early_exit.py \
-    --cfg cfg/training/yolo_wsn_sso_optimized.yaml \
-    --data data/wsn_dataset.yaml \
-    --init-weights runs/train/Updated_wsn_sso_transfer/weights/best.pt \
-    --epochs 150 \
-    --batch-size 16 \
-    --img-size 256 \
-    --exit1-threshold 0.90 \
-    --exit2-threshold 0.85 \
-    --save-dir runs/EarlyExit_PaperB
-```
-
-Exit branches are placed at layers 14 and 21. Training uses AdamW with cosine annealing, an initial learning rate of 0.001, weight decay of 0.0001, gradient clipping at a max norm of 10, and multi-exit loss weights of [0.3, 0.5, 1.0].
-
-## Inference
-
-```bash
-python detect_early_exit.py \
-    --weights runs/EarlyExit_PaperB_23rdMay2026/early_exit_20260523_190210/best.pt \
-    --cfg cfg/training/yolo_wsn_sso_optimized.yaml \
-    --source path/to/images \
-    --img-size 256
-```
-
-## Evaluation
-
-```bash
-python test_early_exit.py \
-    --weights runs/EarlyExit_PaperB_23rdMay2026/early_exit_20260523_190210/best.pt \
-    --cfg cfg/training/yolo_wsn_sso_optimized.yaml \
-    --data data/wsn_dataset.yaml
-```
-
-## Threshold Configurations
-
-The confidence thresholds at each exit control how many samples leave early. Looser thresholds exit more samples early, and tighter thresholds send more samples to the deeper exits. Use `test_early_exit.py` to try different settings.
-
-## Training Behavior
-
-The model is trained for 150 epochs, starting from the LightYolo-SSO backbone, and the best checkpoint is used for testing.
-
-## Cost Analysis
-
-Per-exit compute is measured from the trained model with a FLOP-profiling tool, and the average cost per sample follows from how many samples leave at each exit. This is a FLOP-proportional estimate of efficiency. Absolute energy and latency depend on the deployment platform and are planned as hardware-validation work.
-
-## Related Work
-
-This project builds upon:
-
-1. **Our Review Paper:** [Toward Efficient and Accurate Anomaly Detection in Wireless Sensor Networks: A Review](https://ieeexplore.ieee.org/document/11218714) - IEEE Sensors Journal, 2025
-2. **Our LightYolo-SSO:** [LightYolo-SSO](https://github.com/mh-masum6875/LightYolo-SSO) - SSO-optimized lightweight detection backbone
-3. **YOLOv7:** [WongKinYiu/yolov7](https://github.com/WongKinYiu/yolov7)
+Hyperparameters of the gate: two-layer perceptron with 64 hidden units, Adam (learning rate 1e-3, weight decay 1e-4), batch 256, dropout 0.2, 40 epochs, best validation AUROC epoch kept. For sources with fewer than 1/b faulty validation windows (loc_lwsndr), the threshold is set out of fold (`p3_gate.py --calib oof`).
 
 ## Citation
 
-If you use this code, please cite our review paper:
+If you use this code, please cite the paper above and the companion WSN-YOLO study:
 
-```bibtex
-@article{masum2025review,
-  title={Toward Efficient and Accurate Anomaly Detection in Wireless Sensor
-         Networks: A Review},
-  author={Masum, Maidul Hasan and Raj, Bryan and Showmik, Shakib Sahariar},
-  journal={IEEE Sensors Journal},
-  year={2025},
-  doi={10.1109/JSEN.2025.3566188}
-}
-```
+> M. H. Masum, B. Raj, and S. S. Showmik, "WSN-YOLO: Enhanced sperm swarm optimisation for ultra-lightweight fault detection and localisation in wireless sensor networks," submitted to *IEEE Sensors Journal*, 2026.
 
-## References
+## Acknowledgment
 
-1. Shehadeh, H.A., Ahmadi, H., Hoare, A., Idris, M.Y.I. "Sperm swarm optimization algorithm for optimizing wireless sensor network challenges." *IEEE Access*, vol. 9, pp. 65169-65181, 2021.
-
-2. Wang, C.Y., Bochkovskiy, A., Liao, H.Y.M. "YOLOv7: Trainable bag-of-freebies sets new state-of-the-art for real-time object detectors." *Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)*, pp. 7464-7475, 2023.
+Supported by the Universiti Malaya Research Excellence Grant (UMREG) under Grant UMREG010-2024. Built on [YOLOv7](https://github.com/WongKinYiu/yolov7).
 
 ## License
 
-MIT License - see [LICENSE](LICENSE) file.
-
-## Contact
-
-**Maidul Hasan Masum**
-University of Malaya
-Email: mhmasum6875@um.edu.my
+MIT, see `LICENSE`.

@@ -1,0 +1,12 @@
+{
+ "exit_layer": 21,
+ "pool": "band_avgmax",
+ "bands": 4,
+ "threshold": 0.011097145266830921,
+ "img": 640,
+ "stageB_inputs": [
+  "f14",
+  "f21"
+ ],
+ "weights": "runs/frontier/sso_winner/weights/best.pt"
+}
