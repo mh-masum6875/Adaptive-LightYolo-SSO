@@ -32,7 +32,10 @@ A fault decision cannot stop the detector early, because the boxes are still nee
 | mAP@0.5 / mAP@0.5:0.95 | 0.878 / 0.779 gated against 0.877 / 0.779 full |
 | Compute saved | 20.0% at 45% faulty windows, 32.3% at 10%, 35.4% at 1% |
 | Raspberry Pi 4 (ONNX Runtime, CPU) | about 15% lower latency and net energy per window at 45% faulty windows, about 25% at 10% |
-| Baselines | fixed 0.90 confidence releases 3.6% of faulty windows; best raw-signal statistic releases only 12.3% of fault-free windows; an external MobileNetV3-Small cascade costs 9.6% more compute than the detector alone |
+| Baselines | uncalibrated 0.90 confidence releases 3.6% of faulty windows; best raw-signal statistic releases only 12.3% of fault-free windows; an external MobileNetV3-Small cascade costs 9.6% more compute than the detector alone |
+| Pooling control | at layer 21 and about 33 k parameters, band avg+max pooling reaches AUROC 0.978 and saves 19.9%; global avg+max 0.959 and 15.3% |
+| True detections lost | about 1.1 full-detector true positives per run (of 1,121) fall in released windows |
+| Scope | on IBRL windows outside the benchmark's stability screen the gate releases only 12.3% and forwards the rest to the full detector |
 
 The full set of results, with every policy, bound, corruption, and the second sensor source (LWSNDR), is in `paper3/results/`.
 
@@ -45,9 +48,10 @@ paper3/
                p3_cascade.py   external MobileNetV3-Small cascade baseline
                p3_export_onnx.py  splits WSN-YOLO into two ONNX graphs (layers 0..L + gate, layers L+1..end)
                p3_common.py    shared loaders, mAP and AUROC, Neyman-Pearson threshold
+               p3_revision.py  95%-confidence threshold, split calibration, pooling controls, paired true positives
   slurm/       SLURM jobs used on the DICC cluster (main analysis, 320/256 px training, low-resolution gate)
   pi/          Raspberry Pi 4 latency and energy measurement (p3_pi_measure.py, run scripts, PI_STEPS.md)
-  analysis/    p3_supplement.py: raw-signal baselines, exported-gate check, flat-band statistics
+  analysis/    p3_supplement.py (raw-signal baselines, exported-gate check), p3_unscreened.py (windows outside the stability screen)
   results/     JSON result files from which every number in the paper is computed
   gates/       trained gates (loc_hard, loc_lwsndr) with their thresholds
   onnx/        exported graphs used on the Raspberry Pi and gate_config.json
