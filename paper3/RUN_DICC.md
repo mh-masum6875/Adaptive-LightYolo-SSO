@@ -82,6 +82,26 @@ Send back `p3_pi/pi_results.json`.
 
 Put the files in `paper3/results/`. Every number in the paper is computed from these files.
 
+## 5. Second-round analyses (DICC, after step 1; no detector is trained)
+
+Upload `code/p3_round2.py`, `code/p3_twostage.py`, `code/rawgate_released_test_ids.json`, and
+`code/window_fault_types.json` to `~/yolov7_maidul/paper3_kit/`. The two JSON files come from `raw_gates/` (see its README).
+
+```bash
+cd ~/yolov7_maidul
+module purge; module load miniconda; eval "$(conda shell.bash hook)"; conda activate yolov7_maidul
+export PYTHONPATH="$PWD/rebuild-v2:$PWD"
+python paper3_kit/p3_round2.py --runs p3_out/loc_hard_s0 p3_out/loc_hard_s1 p3_out/loc_hard_s2 \
+    --released paper3_kit/rawgate_released_test_ids.json --types paper3_kit/window_fault_types.json \
+    --out p3_results/round2_loc_hard.json
+python paper3_kit/p3_twostage.py --runs p3_out/loc_hard_s0 p3_out/loc_hard_s1 p3_out/loc_hard_s2 \
+    --data rebuild-v2/configs/loc_hard_dicc.yaml --types paper3_kit/window_fault_types.json \
+    --out p3_results/twostage_loc_hard.json
+```
+
+Both run on a CPU partition or a GPU node. They need scikit-learn
+(`pip install scikit-learn` in the environment).
+
 ## What each script does
 
 | Script | Role |
@@ -92,3 +112,7 @@ Put the files in `paper3/results/`. Every number in the paper is computed from t
 | `p3_gate.py` | Trains every gate (4 exits x 6 poolings x 3 head seeds per detector seed), then the budgets, policies, prevalence, per-node and corruption analyses. Writes `<out>.json`, `.txt` and `_gate.pt` |
 | `p3_export_onnx.py` | Full graph plus a two-part graph (backbone + gate / rest of the network) for the Pi, checked against PyTorch |
 | `p3_pi_measure.py` | Pi latency and energy per stage, and per window in streams at 45%, 10% and 1% faulty windows |
+| `p3_rawgate_map.py` | First-round version of the RAW section of `p3_round2.py` (mAP when the raw-signal gates release windows) |
+| `p3_round2.py` | RAW: mAP and lost detections of the raw-signal gates; IND: gate fitted and selected on the training split, threshold on validation; LOFO: band gate with one fault type held out |
+| `p3_twostage.py` | Two-stage exit: gradient-boosting pre-gate on the raw signal, then the band gate, one shared budget (MAIN, IND, LOFO) |
+| `../raw_gates/` | Raw-signal gates (1D-CNN, multilayer perceptron, gradient boosting) and the C version of the gradient-boosting gate; see its README |
