@@ -1,0 +1,19 @@
+=== sensor check (look for 40) ===
+     0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f
+00:                         -- -- -- -- -- -- -- -- 
+10: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+20: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+30: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+40: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+50: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+60: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+70: -- -- -- -- -- -- -- --                         
+=== Pi state ===
+temp=41.8'C
+throttled=0x0
+frequency(48)=1800404352
+ondemand
+=== build the C gate and check it against scikit-learn ===
+max |C - scikit-learn| probability difference over 1470 test windows: 0
+per window: 100.0 us in total, of which 60.6 us for the features (single thread)
+=== decisions of every policy on the 1,470 test windows (no power logging) ===

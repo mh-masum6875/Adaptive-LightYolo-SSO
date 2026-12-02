@@ -1,0 +1,43 @@
+nohup: ignoring input
+check full        89.5 ms per window (whole path)
+check band      released  56.3% of fault-free, 7 of 662 faulty
+check gb        released  28.5% of fault-free, 1 of 662 faulty
+check twostage  released  54.7% of fault-free, 5 of 662 faulty
+gb gate call (features + 400 trees, via ctypes): mean 105.9 us
+rep 0 p 0.45 full        88.1 ms/window  released 0.000  temp=73.0'C
+rep 0 p 0.45 band        71.8 ms/window  released 0.355  temp=70.1'C
+rep 0 p 0.45 gb          73.0 ms/window  released 0.172  temp=69.1'C
+rep 0 p 0.45 twostage    69.0 ms/window  released 0.352  temp=69.1'C
+rep 0 p 0.10 full        87.8 ms/window  released 0.000  temp=68.1'C
+rep 0 p 0.10 band        66.4 ms/window  released 0.480  temp=67.6'C
+rep 0 p 0.10 gb          65.6 ms/window  released 0.255  temp=69.1'C
+rep 0 p 0.10 twostage    64.0 ms/window  released 0.470  temp=69.1'C
+rep 0 p 0.01 full        87.8 ms/window  released 0.000  temp=70.1'C
+rep 0 p 0.01 band        63.0 ms/window  released 0.557  temp=68.6'C
+rep 0 p 0.01 gb          64.5 ms/window  released 0.268  temp=69.6'C
+rep 0 p 0.01 twostage    60.0 ms/window  released 0.542  temp=68.6'C
+rep 1 p 0.45 band        71.8 ms/window  released 0.355  temp=69.6'C
+rep 1 p 0.45 gb          73.0 ms/window  released 0.172  temp=70.1'C
+rep 1 p 0.45 twostage    69.0 ms/window  released 0.352  temp=69.1'C
+rep 1 p 0.45 full        88.1 ms/window  released 0.000  temp=71.1'C
+rep 1 p 0.10 band        66.4 ms/window  released 0.480  temp=69.6'C
+rep 1 p 0.10 gb          65.6 ms/window  released 0.255  temp=69.1'C
+rep 1 p 0.10 twostage    63.9 ms/window  released 0.470  temp=69.1'C
+rep 1 p 0.10 full        87.7 ms/window  released 0.000  temp=70.6'C
+rep 1 p 0.01 band        63.1 ms/window  released 0.557  temp=70.1'C
+rep 1 p 0.01 gb          64.5 ms/window  released 0.268  temp=69.1'C
+rep 1 p 0.01 twostage    60.0 ms/window  released 0.542  temp=69.6'C
+rep 1 p 0.01 full        87.8 ms/window  released 0.000  temp=71.5'C
+rep 2 p 0.45 gb          75.0 ms/window  released 0.172  temp=71.1'C
+rep 2 p 0.45 twostage    69.1 ms/window  released 0.352  temp=70.1'C
+rep 2 p 0.45 full        88.0 ms/window  released 0.000  temp=72.0'C
+rep 2 p 0.45 band        72.0 ms/window  released 0.355  temp=69.6'C
+rep 2 p 0.10 gb          65.7 ms/window  released 0.255  temp=70.6'C
+rep 2 p 0.10 twostage    64.1 ms/window  released 0.470  temp=70.1'C
+rep 2 p 0.10 full        87.9 ms/window  released 0.000  temp=71.5'C
+rep 2 p 0.10 band        66.5 ms/window  released 0.480  temp=69.6'C
+rep 2 p 0.01 gb          64.6 ms/window  released 0.268  temp=70.6'C
+rep 2 p 0.01 twostage    60.1 ms/window  released 0.542  temp=69.1'C
+rep 2 p 0.01 full        87.9 ms/window  released 0.000  temp=71.5'C
+rep 2 p 0.01 band        63.2 ms/window  released 0.557  temp=70.6'C
+appended to /home/masum/wp4/pi_round3/round3/pi_round3_results.json -> send this file to Claude
