@@ -87,18 +87,19 @@ class Policies:
         return float(np.asarray(oa[0]).reshape(-1)[0]), oa
 
     def run(self, policy, raw):
-        """returns (boxes, released)"""
+        """returns (boxes, path): path 0 = forwarded to the end, 1 = released by the raw-signal gate,
+        2 = released by the backbone gate"""
         if policy == "full":
-            return nms(self.full.run(None, {"images": to_input(raw, self.size)})[0]), False
+            return nms(self.full.run(None, {"images": to_input(raw, self.size)})[0]), 0
         if policy in ("gb", "twostage"):
             if self.gb(raw) < (self.t_gb if policy == "gb" else self.t1):
-                return np.zeros((0, 6), np.float32), True
+                return np.zeros((0, 6), np.float32), 1
             if policy == "gb":
-                return nms(self.full.run(None, {"images": to_input(raw, self.size)})[0]), False
+                return nms(self.full.run(None, {"images": to_input(raw, self.size)})[0]), 0
         g, oa = self.band_score(raw)
         if g < (self.t_band if policy == "band" else self.t2):
-            return np.zeros((0, 6), np.float32), True
-        return nms(self.sb.run(None, dict(zip(self.bnames, oa[1:])))[0]), False
+            return np.zeros((0, 6), np.float32), 2
+        return nms(self.sb.run(None, dict(zip(self.bnames, oa[1:])))[0]), 0
 
 
 # ----------------------------------------------------------------- power
@@ -151,11 +152,25 @@ def pi_state():
 
 # ----------------------------------------------------------------- runs
 def check(P, raw, y, ids):
+    """release decisions on all test windows, and the latency of each path (no power logging)"""
     res = {}
-    for pol in POLICIES[1:]:
-        rel = np.array([P.run(pol, r)[1] for r in raw])
+    for pol in POLICIES:
+        paths, lat = [], []
+        for r in raw[:5]:
+            P.run(pol, r)
+        for r in raw:
+            t0 = time.perf_counter(); paths.append(P.run(pol, r)[1]); lat.append((time.perf_counter() - t0) * 1000.0)
+        paths, lat = np.array(paths), np.array(lat)
+        rel = paths > 0
+        res.setdefault("path_ms", {})[pol] = {str(k): dict(n=int((paths == k).sum()), mean=float(lat[paths == k].mean()),
+                                                          median=float(np.median(lat[paths == k])))
+                                             for k in (0, 1, 2) if (paths == k).any()}
+        if pol == "full":
+            print(f"check full      {lat.mean():6.1f} ms per window (whole path)", flush=True)
+            continue
         res[pol] = dict(release_clean=float(rel[~y].mean()), release_faulty=float(rel[y].mean()),
-                        released_faulty_n=int(rel[y].sum()), released_ids=[i for i, r_ in zip(ids, rel) if r_])
+                        released_faulty_n=int(rel[y].sum()), released_ids=[i for i, r_ in zip(ids, rel) if r_],
+                        stage1_clean=float((paths[~y] == 1).mean()))
         print(f"check {pol:9s} released {100 * rel[~y].mean():5.1f}% of fault-free, "
               f"{int(rel[y].sum())} of {int(y.sum())} faulty", flush=True)
     t = []
@@ -186,10 +201,11 @@ def stream(P, raw, y, args):
                 s = None
                 if args.ina219:
                     s = Sampler(); s.start(); time.sleep(0.3)
-                lat, rel = [], 0
+                lat, cnt = [], [0, 0, 0]
                 t0 = time.perf_counter()
                 for i in idx:
-                    a = time.perf_counter(); _, r_ = P.run(pol, raw[i]); lat.append(time.perf_counter() - a); rel += r_
+                    a = time.perf_counter(); _, k_ = P.run(pol, raw[i]); lat.append(time.perf_counter() - a); cnt[k_] += 1
+                rel = cnt[1] + cnt[2]
                 t1 = time.perf_counter()
                 gross = n_s = None
                 if s:
@@ -197,6 +213,7 @@ def stream(P, raw, y, args):
                 lat = np.array(lat) * 1000.0; dur = t1 - t0
                 row = dict(rep=rep, prevalence=p, policy=pol, n=len(idx), mean_ms=float(lat.mean()),
                            median_ms=float(np.median(lat)), p95_ms=float(np.percentile(lat, 95)), released_share=rel / len(idx),
+                           path_counts=cnt,
                            duration_s=dur, idle_W=idle, power_samples=n_s,
                            gross_mJ_per_window=(gross * 1000 / len(idx)) if gross is not None else None,
                            net_mJ_per_window=((gross - idle * dur) * 1000 / len(idx)) if gross is not None and idle else None,

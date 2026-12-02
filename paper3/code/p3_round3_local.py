@@ -208,21 +208,22 @@ def main():
     m = lambda k: float(np.mean([r[k] for r in rows]))
     print(f"TWO VAL rc {100*m('rc'):.1f}% rf {100*m('rf'):.2f}% stage1 {100*m('stage1_rc'):.1f}% "
           f"save {[round(100*np.mean([r['saving'][str(p)] for r in rows]),1) for p in PIS]} mAP {m('map50'):.4f} TP lost {m('tp_lost'):.2f}", flush=True)
-    res = dict(rc=[], rf=[], s45=[], s10=[], s01=[], exceed=[], tp_lost=[])
+    res = dict(rc=[], rf=[], s45=[], s10=[], s01=[], exceed=[], tp_lost=[], r1c=[], r1f=[])
     kc = ks["0.01"] - 1
     def thr2(s1, s2, y, k1, k):
         t1 = kth(s1[y], k1); r1 = s1 < t1; k2 = k - int((r1 & y).sum())
         return t1, kth(s2[~r1 & y], k2)
     for cal in cuts:
-        ev = ~cal; rc, rf, sv_, tl = [], [], [], []
+        ev = ~cal; rc, rf, sv_, tl, a1, b1 = [], [], [], [], [], []
         for (ri, (sv, st)), k1v in zip(G["band"], k1_val):
             k1 = -1 if k1v < 0 else int(round(k1v / max(kv - 1, 1) * kc))     # split share chosen on validation
             t1, t2 = thr2(s1t[cal], st[cal], yt[cal], k1, kc)
             r1 = s1t < t1; r2 = ~r1 & (st < t2); rel = r1 | r2; tl.append(TP[ri][rel & ev].sum())
+            a1.append(r1[ev & ~yt].mean()); b1.append(r1[ev & yt].mean())
             cost = np.where(r1, C_GB, np.where(r2, C_GB + cL["band"], C_GB + cF["band"]))
             rc.append(rel[ev & ~yt].mean()); rf.append(rel[ev & yt].mean()); sv_.append(saving(cost[ev], yt[ev]))
         res["rc"].append(float(np.mean(rc))); res["rf"].append(float(np.mean(rf))); res["exceed"].append(float(np.mean(np.array(rf) > B)))
-        res["tp_lost"].append(float(np.mean(tl)))
+        res["tp_lost"].append(float(np.mean(tl))); res["r1c"].append(float(np.mean(a1))); res["r1f"].append(float(np.mean(b1)))
         for p, nm in ((0.45, "s45"), (0.1, "s10"), (0.01, "s01")):
             res[nm].append(float(np.mean([s[str(p)] for s in sv_])))
     for nm in ("s45", "s10", "s01"):
