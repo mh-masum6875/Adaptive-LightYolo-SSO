@@ -18,7 +18,7 @@ static double stdv(const double *v, int n) {
     for (int i = 0; i < n; i++) q += (v[i] - m) * (v[i] - m); return sqrt(q / n);
 }
 
-static void features(const unsigned char *w, double *f) {
+void gb_features(const unsigned char *w, double *f) {
     for (int b = 0; b < 4; b++) {
         double s[64], d[63], ad[63], res[64], ws[57];
         double mn = 1e9, mx = -1e9, mean = 0, maxad = 0, st = 0, tt = 0;
@@ -40,7 +40,7 @@ static void features(const unsigned char *w, double *f) {
     }
 }
 
-static double predict(const double *f) {
+double gb_predict(const double *f) {
     double r = BASE;
     for (int t = 0; t < NT; t++) {
         int n = ROOT[t];
@@ -50,23 +50,28 @@ static double predict(const double *f) {
     return 1.0 / (1.0 + exp(-r));
 }
 
+/* score of one window (4 x 64 readings, band-major, 8-bit): used from Python through ctypes */
+double gb_score(const unsigned char *w) { double f[44]; gb_features(w, f); return gb_predict(f); }
+
+#ifndef GB_LIB
 int main(void) {
     enum { N = 1470 };
     static unsigned char W[N * 256]; static double P[N];
     FILE *fw = fopen("test_windows.u8", "rb"), *fp = fopen("test_probs.f64", "rb");
     if (fread(W, 1, sizeof W, fw) != sizeof W || fread(P, sizeof(double), N, fp) != N) { fprintf(stderr, "read error\n"); return 1; }
     double maxerr = 0, f[44];
-    for (int i = 0; i < N; i++) { features(W + i * 256, f); double p = predict(f); if (fabs(p - P[i]) > maxerr) maxerr = fabs(p - P[i]); }
+    for (int i = 0; i < N; i++) { gb_features(W + i * 256, f); double p = gb_predict(f); if (fabs(p - P[i]) > maxerr) maxerr = fabs(p - P[i]); }
     printf("max |C - scikit-learn| probability difference over %d test windows: %.3g\n", N, maxerr);
     int reps = 20; struct timespec a, b; volatile double sink = 0;
     clock_gettime(CLOCK_MONOTONIC, &a);
-    for (int r = 0; r < reps; r++) for (int i = 0; i < N; i++) { features(W + i * 256, f); sink += predict(f); }
+    for (int r = 0; r < reps; r++) for (int i = 0; i < N; i++) { gb_features(W + i * 256, f); sink += gb_predict(f); }
     clock_gettime(CLOCK_MONOTONIC, &b);
     double us = ((b.tv_sec - a.tv_sec) * 1e9 + (b.tv_nsec - a.tv_nsec)) / 1e3 / (reps * N);
     clock_gettime(CLOCK_MONOTONIC, &a);
-    for (int r = 0; r < reps; r++) for (int i = 0; i < N; i++) features(W + i * 256, f);
+    for (int r = 0; r < reps; r++) for (int i = 0; i < N; i++) gb_features(W + i * 256, f);
     clock_gettime(CLOCK_MONOTONIC, &b);
     double usf = ((b.tv_sec - a.tv_sec) * 1e9 + (b.tv_nsec - a.tv_nsec)) / 1e3 / (reps * N);
     printf("per window: %.1f us in total, of which %.1f us for the features (single thread)\n", us, usf);
     return 0;
 }
+#endif

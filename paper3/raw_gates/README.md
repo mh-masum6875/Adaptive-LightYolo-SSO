@@ -18,8 +18,9 @@ Run everything from this folder. Scripts that take no argument read the folder f
 | `python cmp.py` | matched-release comparison with the exported band gate | Section V-C |
 | `python decisions.py` | `rawgate_released_test_ids.json`, the windows each raw gate releases (input of `../code/p3_round2.py`) | Table IV mAP |
 | `python lofo_raw.py` | `lofo_raw.json` and `window_fault_types.json`, one fault type held out | Section V-C |
+| `python raw_scores.py raw_data ../results/raw_scores.npz` | per-window validation and test scores of the 1D-CNN and gradient-boosting gates (input of `../code/p3_round3_local.py`) | Table III |
 | `python export_gb_c.py raw_data` | `gb_model.h`, `test_windows.u8`, `test_probs.f64` | Section VI |
-| `gcc -O2 -o gb_gate gb_gate.c -lm && ./gb_gate` | C gate: checks itself against scikit-learn and times one window | Section VI |
+| `gcc -O2 -o gb_gate gb_gate.c -lm && ./gb_gate` | C gate: checks itself against scikit-learn and times one window; `-shared -fPIC -DGB_LIB` builds the library used on the Pi | Sections III-C, V-J |
 
 `lib1d.py` holds the shared loader, networks, and threshold rule. The threshold is the same empirical rule as the band
 gate: the (k + 1)-th lowest score of the faulty validation windows, k = floor(0.01 n_f).

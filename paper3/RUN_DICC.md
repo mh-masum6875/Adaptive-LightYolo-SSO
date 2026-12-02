@@ -102,6 +102,18 @@ python paper3_kit/p3_twostage.py --runs p3_out/loc_hard_s0 p3_out/loc_hard_s1 p3
 Both run on a CPU partition or a GPU node. They need scikit-learn
 (`pip install scikit-learn` in the environment).
 
+## 6. Third-round analyses (DICC, CPU, about 10 minutes; no detector is trained)
+
+```bash
+sbatch paper3_kit/slurm/p3_round3.sbatch          # writes p3_results/round3_loc_hard.pkl.gz
+```
+Then, locally (one scikit-learn version for every gradient-boosting number):
+```bash
+cd paper3/raw_gates && python raw_scores.py raw_data ../results/raw_scores.npz && cd ../..
+python paper3/code/p3_round3_local.py --round3 paper3/results/round3_loc_hard_scores.pkl.gz \
+    --raw paper3/results/raw_scores.npz --manifest paper3/raw_gates/raw_data/manifest.csv --out paper3/results/round3_local.json
+```
+
 ## What each script does
 
 | Script | Role |

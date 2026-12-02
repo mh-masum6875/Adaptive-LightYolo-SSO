@@ -40,6 +40,8 @@ A fault decision cannot stop the detector early, because the boxes are still nee
 | Raw-signal gates | 1D-CNN on the 4 x 64 window: AUROC 0.961, saves 10.9%; gradient boosting on 11 statistics per band: AUROC 0.983, saves 15.7% under the same rule (its C version takes 38.5 us per window on one Xeon core) |
 | Two-stage exit | gradient-boosting pre-gate, then the band gate, one shared 1% budget: saves 21.3%, 34.4%, and 37.8% at 45%, 10%, and 1% faulty windows |
 | Unseen fault type | with one fault type held out of fitting and calibration, every gate tested released windows of that type above the target (band gate: 9.1% for spikes) |
+| Held-out calibration (threshold on one test half, evaluation on the other, 200 cuts) | every gate releases 1.19% to 1.23% of faulty windows at b = 1% (expected 1.20%); compute saved at 45% faulty windows: backbone gate 21.7%, raw-signal gradient boosting 33.9%, two-stage 34.6% |
+| Shifted pooling regions | rolling the band regions by half a band leaves AUROC (0.977 against 0.978) and release unchanged; the gain over global pooling comes from row regions, not band alignment |
 
 The full set of results, with every policy, bound, corruption, and the second sensor source (LWSNDR), is in `paper3/results/`.
 
@@ -57,6 +59,8 @@ paper3/
   pi/          Raspberry Pi 4 latency and energy measurement (p3_pi_measure.py, run scripts, PI_STEPS.md)
                p3_round2.py    mAP of the raw-signal gates, separate calibration, held-out fault types
                p3_twostage.py  two-stage exit (raw-signal pre-gate, then the band gate)
+               p3_round3.py    per-window gate scores for held-out calibration, and the shifted-region control (DICC)
+               p3_round3_local.py  held-out calibration, two-stage with the shared budget k - 1, loss by fault type
   raw_gates/   raw-signal gates (1D-CNN, multilayer perceptron, gradient boosting) and the C gradient-boosting gate
   analysis/    p3_supplement.py (raw-signal baselines, exported-gate check), p3_unscreened.py (windows outside the stability screen)
   results/     JSON result files from which every number in the paper is computed
@@ -77,6 +81,8 @@ The YOLOv7 code at the top level (`models/`, `utils/`, `train.py`, `test.py`, ..
    `p3_main` (gate analysis, a few GPU hours, no detector training), `p3_res` (WSN-YOLO at 320 and 256 px), `p3_lowres`.
 4. Export the two graphs with `p3_export_onnx.py` and measure them on the Pi with `paper3/pi/` (`PI_STEPS.md`).
 5. Run the raw-signal gates in `paper3/raw_gates` (CPU, see its README), then `p3_round2.py` and `p3_twostage.py` (step 5 of `RUN_DICC.md`).
+6. Held-out calibration: `p3_round3.py` on DICC (step 6 of `RUN_DICC.md`), `raw_gates/raw_scores.py`, then `p3_round3_local.py`.
+7. Raspberry Pi, whole path from raw readings to fault boxes: `paper3/pi/round3` (`PI_STEPS.md`).
 
 Hyperparameters of the gate: two-layer perceptron with 64 hidden units, Adam (learning rate 1e-3, weight decay 1e-4), batch 256, dropout 0.2, 40 epochs, best validation AUROC epoch kept. For sources with fewer than 1/b faulty validation windows (loc_lwsndr), the threshold is set out of fold (`p3_gate.py --calib oof`).
 
