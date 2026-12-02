@@ -1,0 +1,31 @@
+nohup: ignoring input
+check gb_win: released 66.3% of fault-free and 7 of 331 faulty evaluation windows
+check gb_det: released 88.1% of fault-free and 13 of 331 faulty evaluation windows
+rep 0 p 0.45 full      90.2 ms/window  released 0.000  temp=61.8'C
+rep 0 p 0.45 gb_win    55.5 ms/window  released 0.388  temp=61.8'C
+rep 0 p 0.45 gb_det    44.1 ms/window  released 0.515  temp=60.8'C
+rep 0 p 0.10 full      90.1 ms/window  released 0.000  temp=63.3'C
+rep 0 p 0.10 gb_win    34.4 ms/window  released 0.620  temp=60.8'C
+rep 0 p 0.10 gb_det    18.1 ms/window  released 0.802  temp=59.4'C
+rep 0 p 0.01 full      90.0 ms/window  released 0.000  temp=62.3'C
+rep 0 p 0.01 gb_win    28.4 ms/window  released 0.688  temp=61.3'C
+rep 0 p 0.01 gb_det    11.6 ms/window  released 0.873  temp=58.9'C
+rep 1 p 0.45 gb_win    55.6 ms/window  released 0.388  temp=62.3'C
+rep 1 p 0.45 gb_det    44.1 ms/window  released 0.515  temp=61.8'C
+rep 1 p 0.45 full      90.2 ms/window  released 0.000  temp=64.7'C
+rep 1 p 0.10 gb_win    34.5 ms/window  released 0.620  temp=62.8'C
+rep 1 p 0.10 gb_det    18.1 ms/window  released 0.802  temp=60.8'C
+rep 1 p 0.10 full      90.2 ms/window  released 0.000  temp=64.7'C
+rep 1 p 0.01 gb_win    28.4 ms/window  released 0.688  temp=63.3'C
+rep 1 p 0.01 gb_det    11.7 ms/window  released 0.873  temp=58.9'C
+rep 1 p 0.01 full      90.2 ms/window  released 0.000  temp=64.2'C
+rep 2 p 0.45 gb_det    44.1 ms/window  released 0.515  temp=63.3'C
+rep 2 p 0.45 full      90.2 ms/window  released 0.000  temp=66.2'C
+rep 2 p 0.45 gb_win    55.6 ms/window  released 0.388  temp=64.7'C
+rep 2 p 0.10 gb_det    18.1 ms/window  released 0.802  temp=62.3'C
+rep 2 p 0.10 full      90.2 ms/window  released 0.000  temp=65.7'C
+rep 2 p 0.10 gb_win    34.5 ms/window  released 0.620  temp=65.7'C
+rep 2 p 0.01 gb_det    11.7 ms/window  released 0.873  temp=60.8'C
+rep 2 p 0.01 full      90.1 ms/window  released 0.000  temp=65.2'C
+rep 2 p 0.01 gb_win    28.3 ms/window  released 0.688  temp=64.7'C
+appended to /home/masum/wp4/pi_round3/round3/pi_detrule_results.json -> send this file to Claude
