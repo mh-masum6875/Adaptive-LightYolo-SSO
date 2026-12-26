@@ -1,0 +1,14 @@
+{
+ "thresholds": {
+  "band": 0.011097145266830921,
+  "gb": 0.008979346288180244,
+  "twostage_gb": 0.005546299233637696,
+  "twostage_band": 0.008318781852722168
+ },
+ "gb_threshold_note": "validation, k=6 of 660, scikit-learn 1.9.1",
+ "notes": {
+  "band": "exported gate threshold (validation, k=6 of 660, OpenCV path)",
+  "gb": "validation, k=6 of 660, scikit-learn 1.9.1",
+  "twostage": "validation, shared budget k-1=5, split k1=2 minimising expected cost at 45% faulty"
+ }
+}

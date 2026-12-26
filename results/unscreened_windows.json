@@ -1,0 +1,41 @@
+{
+ "n_windows": 28401,
+ "n_passed": 14682,
+ "n_rejected": 13719,
+ "n_scored": 3000,
+ "threshold": 0.011097145266830921,
+ "conf": 0.25,
+ "release": 0.123,
+ "detector_alarm": 0.6626666666666666,
+ "release_among_no_alarm": 0.2598814229249012,
+ "release_among_alarm": 0.05331991951710262,
+ "share_failing_by_modality": {
+  "temperature": 0.555,
+  "humidity": 0.612,
+  "light": 0.763,
+  "voltage": 0.36966666666666664
+ },
+ "n_failing_modalities": {
+  "1": 0.384,
+  "2": 0.17633333333333334,
+  "3": 0.19566666666666666,
+  "4": 0.244
+ },
+ "release_by_n_failing": {
+  "1": 0.2152777777777778,
+  "2": 0.13610586011342155,
+  "3": 0.06303236797274275,
+  "4": 0.01639344262295082
+ },
+ "release_light_only": 0.19706242350061198,
+ "test_fault_free": {
+  "n": 808,
+  "release": 0.573019801980198,
+  "detector_alarm": 0.12995049504950495
+ },
+ "test_faulty": {
+  "n": 662,
+  "release": 0.0075528700906344415,
+  "detector_alarm": 0.9607250755287009
+ }
+}

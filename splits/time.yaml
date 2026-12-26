@@ -1,0 +1,6 @@
+# Later-period split: training on the first 60% of each node record
+train: Adaptive-LightYolo-SSO/splits/time_train.txt
+val: Adaptive-LightYolo-SSO/splits/time_val.txt
+test: Adaptive-LightYolo-SSO/splits/time_test.txt
+nc: 4
+names: ['spike', 'stuck', 'drift', 'noise']

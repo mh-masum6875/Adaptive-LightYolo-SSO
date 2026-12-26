@@ -1,0 +1,28 @@
+{
+ "band|det": {
+  "share_cuts_lost_gt_eps": 0.105,
+  "share_cuts_lostabs_gt_a": 0.0661111111111111
+ },
+ "band|det_fixed": {
+  "share_cuts_lost_gt_eps": 0.20555555555555555,
+  "share_cuts_lostabs_gt_a": 0.1338888888888889
+ },
+ "gb|det": {
+  "share_cuts_lost_gt_eps": 0.10166666666666667,
+  "share_cuts_lostabs_gt_a": 0.056666666666666664
+ },
+ "gb|det_fixed": {
+  "share_cuts_lost_gt_eps": 0.23333333333333334,
+  "share_cuts_lostabs_gt_a": 0.13166666666666665
+ },
+ "std|band_avgmax_h64": {
+  "lost": 0.03308597961701069,
+  "s10": 0.6329749384651053,
+  "s01": 0.6895201572161166
+ },
+ "std|gap_gmp_h256": {
+  "lost": 0.052721652941474316,
+  "s10": 0.6079692359573946,
+  "s01": 0.6599397374499332
+ }
+}

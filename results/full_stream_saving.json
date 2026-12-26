@@ -1,0 +1,22 @@
+{
+ "w_screened": 0.5169536283933664,
+ "w_unscreened": 0.48304637160663355,
+ "cL": 0.2735085438335809,
+ "cF": 1.000436065709097,
+ "release_unscreened": 0.123,
+ "saving_unscreened": 0.08897601948159162,
+ "by_p": {
+  "0.45": {
+   "saving_screened": 0.23113373495450307,
+   "saving_full_stream": 0.162464966299425
+  },
+  "0.1": {
+   "saving_screened": 0.3750024513798641,
+   "saving_full_stream": 0.23683842126781168
+  },
+  "0.01": {
+   "saving_screened": 0.41199726417495697,
+   "saving_full_stream": 0.2559630239739683
+  }
+ }
+}

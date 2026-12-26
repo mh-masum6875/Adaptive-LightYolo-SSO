@@ -1,0 +1,6 @@
+# Held-out-node split: 11 whole nodes held out
+train: Adaptive-LightYolo-SSO/splits/node0_train.txt
+val: Adaptive-LightYolo-SSO/splits/node0_val.txt
+test: Adaptive-LightYolo-SSO/splits/node0_test.txt
+nc: 4
+names: ['spike', 'stuck', 'drift', 'noise']
