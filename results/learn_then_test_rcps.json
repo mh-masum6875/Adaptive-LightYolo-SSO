@@ -225,7 +225,7 @@
    "share_cuts_releasing": 0.0
   }
  },
- "nmin_hb": 765,
+ "nmin_hb": 761,
  "std_exit": {
   "band_avgmax_h64": {
    "rc": 0.9577832783278328,

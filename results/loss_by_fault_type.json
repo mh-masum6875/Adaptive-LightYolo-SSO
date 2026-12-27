@@ -493,15 +493,15 @@
    }
   }
  },
- "delay_median": 38.0,
+ "delay_median": 39.0,
  "delay_iqr": [
   26.0,
   51.0
  ],
  "delay_by_type": {
-  "drift": 44.0,
+  "drift": 45.0,
   "noise": 39.0,
-  "spike": 30.5,
+  "spike": 30.0,
   "stuck": 37.0
  },
  "intensity_cuts": {
